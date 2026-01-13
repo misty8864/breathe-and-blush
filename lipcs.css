@@ -1,0 +1,106 @@
+body {
+    background: linear-gradient(to right, #fff0f5, #ffe6f2);
+    font-family: 'Georgia', serif;
+    color: #4b2c35;
+    padding: 2rem;
+  }
+  h1 {
+    color: #d63384;
+    text-align: center;
+  }
+  h2 {
+    color: #b30059;
+    margin-top: 2rem;
+  }
+  p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+  }
+  ul {
+    list-style: '💗 ';
+    padding-left: 1.5rem;
+  }
+  .section {
+    background: #fff0f8;
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    box-shadow: 0 0 15px #f9cce3;
+  }
+  .affirmation {
+    background: linear-gradient(120deg, #ffccff, #e6ccff);
+    border-left: 6px solid #cc33cc;
+    font-style: italic;
+    padding: 1rem;
+    margin-top: 1rem;
+    border-radius: 12px;
+  }
+
+  .cute-btn {
+    background: #ff99cc;
+    border: none;
+    color: white;
+    padding: 0.7rem 1.2rem;
+    font-size: 1rem;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 1rem 0;
+  }
+
+  .cute-btn:hover {
+    background: #ff66b2;
+    box-shadow: 0 0 12px #ff99cc;
+  }
+
+  .result-box {
+    background: #fff5f8;
+    padding: 1rem;
+    border-radius: 10px;
+    margin-top: 1rem;
+    font-style: italic;
+    color: #99004d;
+  }
+
+  select {
+    padding: 0.5rem;
+    margin-right: 0.5rem;
+    border-radius: 8px;
+    border: 1px solid #cc66a1;
+  }
+.lip-love {
+    background: linear-gradient(120deg, #ffe6f2, #f3d1f4);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 0 15px #ffcce6;
+  }
+  
+  .note-box {
+    text-align: center;
+    margin-top: 1.5rem;
+  }
+  
+  .note-box button {
+    background: #ff99cc;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.2rem;
+    border-radius: 25px;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(255, 153, 204, 0.4);
+    transition: background 0.3s ease;
+  }
+  
+  .note-box button:hover {
+    background: #ff66b2;
+  }
+  
+  .note-text {
+    margin-top: 1.2rem;
+    font-style: italic;
+    color: #a64ac9;
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+  

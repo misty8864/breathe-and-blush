@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Perfect Lips – Divya’s Soft Care Guide</title>
+  <link rel="stylesheet" href="lipcs.css" />
+</head>
+<body>
+
+  <h1>💋 My Lovelies Deserve the Perfect Lips 💋</h1>
+  <p style="text-align: center;">“Lips that smile, speak kind words, and feel soft like rose petals.”</p>
+
+  <div class="section">
+    <h2>💖 Lip Mood Generator</h2>
+    <button class="cute-btn" onclick="generateMood()">Reveal My Lip Mood 💋</button>
+    <div id="moodResult" class="result-box"></div>
+  </div>
+
+  <div class="section">
+    <h2>💄 Build-Your-Own Balm Game</h2>
+    <p>Pick 3 dreamy ingredients and discover your custom balm!</p>
+    <select id="ing1">
+      <option>Honey</option>
+      <option>Rose</option>
+      <option>Mint</option>
+      <option>Vanilla</option>
+    </select>
+    <select id="ing2">
+      <option>Coconut</option>
+      <option>Beeswax</option>
+      <option>Lavender</option>
+      <option>Shea Butter</option>
+    </select>
+    <select id="ing3">
+      <option>Cherry</option>
+      <option>Peach</option>
+      <option>Almond</option>
+      <option>Raspberry</option>
+    </select>
+    <button class="cute-btn" onclick="createBalm()">✨ Mix It ✨</button>
+    <div id="balmResult" class="result-box"></div>
+  </div>
+
+  <div class="section">
+    <h2>🌟 Kiss of the Stars – Zodiac Lip Tip</h2>
+    <p>Select your zodiac sign to reveal a magical lip ritual.</p>
+    <select id="zodiac">
+      <option>Aries</option>
+      <option>Taurus</option>
+      <option>Gemini</option>
+      <option>Cancer</option>
+      <option>Leo</option>
+      <option>Virgo</option>
+      <option>Libra</option>
+      <option>Scorpio</option>
+      <option>Sagittarius</option>
+      <option>Capricorn</option>
+      <option>Aquarius</option>
+      <option>Pisces</option>
+    </select>
+    <button class="cute-btn" onclick="showZodiacTip()">🔮 Reveal Tip</button>
+    <div id="zodiacResult" class="result-box"></div>
+  </div>
+  <div class="section lip-love">
+    <h2>💌 Lip Love Notes</h2>
+    <p style="text-align: center;">Click below to receive a soft, glowy note just for you.</p>
+    <div class="note-box">
+      <button onclick="revealLoveNote()">💗 Whisper to Me</button>
+      <p id="love-note-output" class="note-text"></p>
+    </div>
+  </div>  
+
+  <div class="section">
+    <h2>🦋 Lip Affirmations</h2>
+    <div class="affirmation">“My smile is magnetic and full of love.”</div>
+    <div class="affirmation">“My words are kind, and my lips speak confidence.”</div>
+    <div class="affirmation">“Soft. Powerful. Unforgettable. That’s me.”</div>
+  </div>
+
+  <script>
+    const moods = [
+      "Rosy Romance 💕", "Cherry Bomb 🍒", "Moon Kissed 🌙",
+      "Peachy Glow 🍑", "Sugarplum Vibes ✨", "Glossy Muse 💫"
+    ];
+    function generateMood() {
+      const mood = moods[Math.floor(Math.random() * moods.length)];
+      document.getElementById("moodResult").innerText = "Your vibe is: " + mood;
+    }
+
+    function createBalm() {
+      const ing1 = document.getElementById("ing1").value;
+      const ing2 = document.getElementById("ing2").value;
+      const ing3 = document.getElementById("ing3").value;
+      const name = `${ing1} + ${ing2} + ${ing3} = ✨ '${ing1.slice(0, 3)}-${ing3.slice(-3)} Dream Balm' ✨`;
+      document.getElementById("balmResult").innerText = name;
+    }
+
+    const zodiacTips = {
+      Aries: "Go bold with cherry gloss and set an intention before sunrise 🌅",
+      Taurus: "Use rose balm before bed and whisper your dream aloud 🌹",
+      Gemini: "Layer fruity balm while journaling your desires ✍️🍓",
+      Cancer: "Massage lips with coconut oil during moonlight 🌙",
+      Leo: "Shine with gold shimmer gloss and compliment your reflection ✨",
+      Virgo: "Add mint balm and say a self-love mantra 3 times 🌿",
+      Libra: "Balance tones with nude-pink balm and listen to love songs 🎶",
+      Scorpio: "Apply dark berry balm while visualizing transformation 🔮",
+      Sagittarius: "Swipe peach gloss and plan your next dreamy adventure ✈️",
+      Capricorn: "Stick to classic balm and smile into the mirror 💼💋",
+      Aquarius: "Wear lavender gloss and speak a wild wish to the stars 🌌",
+      Pisces: "Use iridescent shimmer and kiss a handwritten poem 💌"
+    };
+
+    function showZodiacTip() {
+      const sign = document.getElementById("zodiac").value;
+      document.getElementById("zodiacResult").innerText = zodiacTips[sign];
+    }
+    
+
+  </script>
+
+<script>
+  const lipLoveNotes = [
+    "Your lips deserve luxury and love—never settle for less.",
+    "Speak sweetly, for your words are magic.",
+    "You are the gloss that shines in this world.",
+    "Every pout you make carries power and poetry.",
+    "Your lips are petals—soft, radiant, unforgettable.",
+    "May your words be kissed with kindness today.",
+    "You're the balm in a world full of chaos. Stay soft.",
+    "A touch of tint, a burst of joy—you're pure enchantment."
+  ];
+
+  function revealLoveNote() {
+    const note = lipLoveNotes[Math.floor(Math.random() * lipLoveNotes.length)];
+    document.getElementById("love-note-output").innerText = `💌 “${note}”`;
+  }
+</script>
+
+</body>
+</html>
