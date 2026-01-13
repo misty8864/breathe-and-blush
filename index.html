@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Self-Care Tracker Page</title>
+    <link rel="stylesheet" href="dupe.css"/>
+    <style>
+      @keyframes shimmer {
+        0% {opacity: 0.5; transform: translateY(0);}
+        50% {opacity: 1; transform: translateY(-5px);}
+        100% {opacity: 0.5; transform: translateY(0);}
+      }
+
+      .sparkle {
+        position: absolute;
+        top: 15px;
+        right: 25px;
+        font-size: 1.5em;
+        animation: shimmer 3s infinite ease-in-out;
+      }
+
+      .divider {
+        text-align: center;
+        margin: 10px auto;
+        font-size: 1.4em;
+        color: #ff99cc;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header style="position: relative;">
+      <span class="sparkle">✨</span>
+      <h1 style="font-family: 'Playfair Display', serif; font-size: 3em; letter-spacing: 1px; text-shadow: 1px 1px 3px #ffcce6;">Breathe & Blush</h1>
+      <p style="font-style: italic; font-size: 1.2em; color: #fafafa; font-family: 'Quicksand', sans-serif; text-shadow: 1px 1px 2px #ffd6eb;">
+        💗Because you deserve to be adored—by you.💗 
+      </p>
+    </header>
+
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Sleep</a></li>
+        <li><a href="#">Skin</a></li>
+        <li><a href="#">Lips</a></li>
+      </ul>
+    </nav>
+
+    <div class="Solutions">
+      <div class="dessert-card">
+        <a href="sleep.html">
+          <img src="care1.png" width="130" height="140" alt="Beauty sleep">
+
+        </a>
+        <h3>Your Beauty Pretty Sleep</h3>
+      </div>
+
+      <div class="dessert-card">
+        <a href="skin.html">
+          <img src="care 2.png" width="130" height="140" alt="Skin care">
+        </a>
+        <h3>For your precious petal like skin</h3>
+      </div>
+
+      <div class="dessert-card">
+        <a href="lips/Lips.html">
+          <img src="care3.png" width="130" height="140" alt="Lip care">
+        </a>
+        <h3>My lovelies deserve the perfect lips</h3>
+      </div>
+
+      <div class="dessert-card">
+        <a href="mind.html">
+          <img src="care4.png" width="0" height="140" alt="Mind care">
+        </a>
+        <h3>“Whispers of Wonder for Your Mind”</h3>
+      </div>
+    </div>
+
+    <section class="quote-banner">
+      <p>"Healing doesn’t mean you’ll never feel pain again... it means you learn to wear your softness like power." 🦋</p>
+    </section>
+    
+    <section class="extra-tools">
+      <h2 class="section-title">✨ Glow Up Goodies ✨</h2>
+      <div class="tool-cards">
+        
+        <a href="dailyglow.html" class="tool-card">
+          <img src="Glowlist.jpg" alt="Daily Glow List" style="width: 150px; height: auto;">
+          <p>Daily Glow List 🌞</p>
+        </a>
+    
+        <a href="wheel.html" class="tool-card">
+          <img src="spin.jpg" alt="Spin the Wheel" style="width: 150px; height: auto;">
+          <p>Spin the Wheel 🎡</p>
+        </a>
+    
+        <a href="reciepe.html" class="tool-card">
+          <img src="recipe.jpg" alt="Self-Love Recipes" style="width: 150px; height: auto;">
+          <p>Self-Love Recipes 🧁</p>
+        </a>
+    
+        <a href="audio.html" class="tool-card">
+          <img src="audio4.jpg" alt="Audio Lounge" style="width: 150px; height:auto">
+          <p>Audio Lounge 🎧</p>
+        </a>
+    
+      </div>
+    </section>
+
+    
+    
+   
+<div class="feature-card challenge-card">
+  <a href="challenge.html">
+    <video autoplay muted loop playsinline>
+      <source src="videos/glow-challenge.mp4" type="video/mp4">
+    </video>
+    <h3>30-Day Glow-Up Challenge ✨</h3>
+    <p>Tap to begin your self-love journey 💖</p>
+  </a>
+</div>
+
+
+
+
+
+
+  <footer>
+    <p>✨ Keep glowing, babe! ✨</p>
+  </footer>
+    <script>
+      const days = [
+        "Set Your Intentions",
+        "Create a Vision Board",
+        "Morning Meditation",
+        "Hydration Check",
+        "Digital Detox",
+        "Gratitude Journal",
+        "Early Bedtime",
+        "Morning Stretch",
+        "Healthy Breakfast",
+        "Skincare Routine",
+        "Nature Walk",
+        "Dance Break",
+        "Meal Prep",
+        "Pamper Night",
+        "Affirmations",
+        "Connect with a Loved One",
+        "Read for Pleasure",
+        "Mindful Breathing",
+        "Declutter Space",
+        "Creative Expression",
+        "Self-Reflection",
+        "Style Refresh",
+        "Compliment Yourself",
+        "Learn Something New",
+        "Volunteer or Help Someone",
+        "Plan a Future Goal",
+        "Laugh Out Loud",
+        "Digital Detox",
+        "Reflect on Progress",
+        "Celebrate You"
+      ];
+  
+      const grid = document.querySelector('.challenge-grid');
+  
+      days.forEach((task, index) => {
+        const card = document.createElement('div');
+        card.className = 'day-card';
+        card.innerHTML = `
+          <h2>Day ${index + 1}</h2>
+          <p>${task}</p>
+        `;
+        grid.appendChild(card);
+      });
+    </script>
+    <!-- This is a comment 
+<h6>🌸 Choose Your Vibe, Sweetie</h6>
+
+<div class="button-container">
+  <button class="vibe-button">💖 Sweet & Flirty</button>
+  <button class="vibe-button">☁️ Dreamy & Softcore</button>
+  <button class="vibe-button">🌿 Cottagecore Nature</button>
+  <button class="vibe-button">🕊️ Angelcore Glow</button>
+  <button class="vibe-button">🖤 Dark Feminine Royalty</button>
+  <button class="vibe-button">💼 CEO Energy</button>
+  <button class="vibe-button">🍓 Picnic Princess</button>
+  <button class="vibe-button">👑 Old Money Chic</button>
+  <button class="vibe-button">🎀 Balletcore Blush</button>
+  <button class="vibe-button">🩷 Blush Pink</button>
+  <button class="vibe-button">🌞 Brunch Babe</button>
+  <button class="vibe-button">🌃 Date Night Diva</button>
+  <button class="vibe-button">🧚 Fairy in the City</button>
+  <button class="vibe-button">🦢 Swan Lake Ballerina</button>
+</div> do it only in future -->
+
+</body>
+
+    <section style="height: 100vh; background: #ffe4e1;">First section</section>
+    <section style="height: 100vh; background: #ffccdd;">Second section</section>
+    <section style="height: 100vh; background: #ffc0cb;">Third section</section>
+  </body>
+</html>
+
+

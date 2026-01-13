@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>💖 Skincare Routine Builder 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #fff0f7;
+      scroll-behavior: smooth;
+      text-align: center;
+    }
+
+    section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    button {
+      background-color: #ffb6d9;
+      color: white;
+      border: none;
+      border-radius: 15px;
+      padding: 12px 25px;
+      font-size: 16px;
+      margin: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #ff8dcf;
+      box-shadow: 0 0 15px 5px rgba(255, 105, 180, 0.3);
+    }
+
+    .reaction {
+      background: #fff5fa;
+      border-radius: 20px;
+      padding: 15px 25px;
+      font-size: 1rem;
+      color: #c71585;
+      margin-top: 20px;
+      box-shadow: 0 2px 8px rgba(255, 192, 203, 0.3);
+      max-width: 500px;
+    }
+
+    #moodIcon {
+      width: 80px;
+      height: auto;
+      margin-top: 15px;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.5s ease;
+    }
+
+    #moodIcon.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    select {
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+
+    .recommendation-card {
+      background: #fff0f5;
+      border-radius: 12px;
+      padding: 15px;
+      margin-top: 10px;
+      box-shadow: 0 4px 8px rgba(255, 105, 180, 0.2);
+      text-align: left;
+      max-width: 400px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ✨ Mood Section -->
+  <section style="background-color:#ffe4f0;">
+    <h1>🎀 Pick Your Mood</h1>
+    <div class="mood-buttons">
+      <button onclick="showMood('lazy')">Feeling Lazy 🐨</button>
+      <button onclick="showMood('fancy')">Feeling Fancy 👑</button>
+      <button onclick="showMood('sad')">Feeling Sad 💔</button>
+    </div>
+    <div id="moodReaction" class="reaction"></div>
+    <img id="moodIcon" src="" alt="Mood Icon" />
+    <audio id="dingSound" src="ding.mp3" preload="auto"></audio>
+  </section>
+
+  <!-- 💅 Skincare Routine Section -->
+  <section style="background-color:#ffd6e8;">
+    <h1>💖 Skincare Routine Builder 💖</h1>
+    <form id="skincareForm">
+      <label for="skinType"><strong>Step 1:</strong> Choose your Skin Type</label><br />
+      <select id="skinType">
+        <option value="dry">Dry</option>
+        <option value="oily">Oily</option>
+        <option value="combo">Combo</option>
+        <option value="sensitive">Sensitive</option>
+        <option value="acne-prone">Acne-prone</option>
+        <option value="normal">Normal</option>
+      </select><br />
+
+      <label for="budget"><strong>Step 2:</strong> Set your Budget</label><br />
+      <select id="budget">
+        <option value="low">Low (&lt; ₹500)</option>
+        <option value="medium">Medium (₹500–₹1500)</option>
+        <option value="high">High (₹1500+)</option>
+      </select><br />
+
+      <button type="button" onclick="generateRecommendations()">Get Recommendations</button>
+    </form>
+    <div id="recommendations"></div>
+  </section>
+
+  <!-- 💌 Reminder Section -->
+  <section style="background-color:#ffeaf5;">
+    <h2>💌 Little Reminder</h2>
+    <p>You’re doing amazing, my love 🌸<br>Keep glowing & give yourself grace 🌷✨</p>
+  </section>
+
+  <script>
+     function showMood(mood) {
+      const reactionText = {
+        lazy: "Oh beauty, you feeling lazy today? Same. Let’s go soft and chill 💆‍♀️✨",
+        fancy: "YASSS QUEEN 👑 it’s glow-up o’clock 💖💎",
+        sad: "Aww baby 💔 you deserve all the softness today. Let’s pamper that pretty face 💕🌧"
+      };
+      
+      const iconMap = {
+  lazy: "./lazy.png",
+  fancy: "./fancy.png",
+  sad: "./sad.png"
+};
+
+
+
+      const moodReaction = document.getElementById("moodReaction");
+      const moodIcon = document.getElementById("moodIcon");
+      const dingSound = document.getElementById("dingSound");
+
+      moodReaction.textContent = reactionText[mood];
+      moodIcon.src = iconMap[mood];
+      moodIcon.classList.remove("show");
+      void moodIcon.offsetWidth;
+      moodIcon.classList.add("show");
+
+      if (dingSound) {
+        dingSound.currentTime = 0;
+        dingSound.play();
+      }
+    }
+
+
+    function showMood(mood) {
+      const reactionText = {
+        lazy: "Oh beauty, you feeling lazy today? Same. Let’s go soft and chill 💆‍♀️✨",
+        fancy: "YASSS QUEEN 👑 it’s glow-up o’clock 💖💎",
+        sad: "Aww baby 💔 you deserve all the softness today. Let’s pamper that pretty face 💕🌧"
+      };
+
+      const iconMap = {
+        lazy: "public/lazy.png",
+        fancy: "public/fancy.png",
+        sad: "public/sad.png"
+      };
+
+      const moodReaction = document.getElementById("moodReaction");
+  const moodIcon = document.getElementById("moodIcon");
+  const dingSound = document.getElementById("dingSound");
+
+  moodReaction.textContent = reactionText[mood];
+  moodIcon.src = iconMap[mood];
+
+  moodIcon.classList.remove("show");
+  void moodIcon.offsetWidth;
+  moodIcon.classList.add("show");
+
+  if (dingSound) {
+    dingSound.currentTime = 0;
+    dingSound.play();
+  }
+    }
+
+    function generateRecommendations() {
+      const skinType = document.getElementById('skinType').value;
+      const budget = document.getElementById('budget').value;
+
+      let cleanser, serum, moisturizer, spf, extras;
+
+      if (skinType === 'dry') {
+        cleanser = 'Hydrating Aloe Vera Gel Cleanser 🧼';
+        serum = 'Hyaluronic Acid Serum 💧';
+        moisturizer = 'Ceramide Enriched Moisturizer 🧴';
+      } else if (skinType === 'oily') {
+        cleanser = 'Salicylic Acid Cleanser 🧼';
+        serum = 'Niacinamide Serum 💧';
+        moisturizer = 'Oil-Free Mattifying Moisturizer 🧴';
+      } else if (skinType === 'acne-prone') {
+        cleanser = 'Tea Tree Oil Face Wash 🧼';
+        serum = 'Niacinamide or Retinol Serum 💧';
+        moisturizer = 'Non-comedogenic Gel Moisturizer 🧴';
+      } else if (skinType === 'sensitive') {
+        cleanser = 'Fragrance-Free Gentle Cleanser 🧼';
+        serum = 'Vitamin C or Calming Serum 💧';
+        moisturizer = 'Soothing Barrier Cream 🧴';
+      } else {
+        cleanser = 'Gentle Daily Cleanser 🧼';
+        serum = 'Hydrating Glow Serum 💧';
+        moisturizer = 'Daily Moisturizer 🧴';
+      }
+
+      spf = 'Broad Spectrum SPF 50 ☀️';
+      extras = 'Hydrating Face Mask 💖 | Spot Treatment Gel ✨';
+
+      const recommendationsDiv = document.getElementById('recommendations');
+      recommendationsDiv.innerHTML = `
+        <div class="recommendation-card"><h3>🧼 Cleanser</h3><p>${cleanser}</p></div>
+        <div class="recommendation-card"><h3>💧 Serum</h3><p>${serum}</p></div>
+        <div class="recommendation-card"><h3>🧴 Moisturizer</h3><p>${moisturizer}</p></div>
+        <div class="recommendation-card"><h3>☀️ SPF</h3><p>${spf}</p></div>
+        <div class="recommendation-card"><h3>Extras</h3><p>${extras}</p></div>
+      `;
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Whispers of Wonder for Your Mind</title>
+  <link rel="stylesheet" href="mind.css">
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      background: linear-gradient(to right, #fff0f7), #fff0f7);
+      color: #4b2e83;
+      padding: 2rem;
+      line-height: 1.6;
+    }
+    .card {
+      max-width: 600px;
+      margin: auto;
+      background: #ffccff;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      padding: 2rem;
+    }
+    h1 {
+      font-family: 'Brush Script MT', cursive;
+      font-size: 2.5rem;
+      text-align: center;
+      color: #ff8dcf;
+    }
+    .divider {
+      text-align: center;
+      margin: 1.5rem 0;
+    }
+    .divider::before,
+    .divider::after {
+      content: '✨';
+      margin: 0 0.5rem;
+    }
+    .description {
+      font-style: italic;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    .prompt, .fortune, .interactive, .pairing, .quote {
+      margin-bottom: 1.5rem;
+    }
+    .prompt strong, .fortune strong, .interactive strong, .pairing strong, .quote strong {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #ffccff;
+    }
+    .qr-code {
+      text-align: center;
+      margin: 2rem 0;
+    }
+    .qr-code img {
+      width: 150px;
+      height: 150px;
+    }
+    .footer {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #b30059;
+      margin-top: 2rem;
+    }
+    .dream-box {
+      text-align: center;
+      margin: 2rem 0;
+    }
+    .dream-text {
+      font-style: italic;
+      margin-top: 1rem;
+      color: #7b1fa2;
+    }
+    #dreamCanvas {
+      display: block;
+      margin: 1rem auto;
+      border: 2px dashed #d1c4e9;
+      background-color: #fdfbff;
+      border-radius: 8px;
+      cursor: crosshair;
+    }
+    .doodle-controls {
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+    .doodle-controls button {
+      background-color: #ce93d8;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      margin: 0.25rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .doodle-controls button:hover {
+      background-color: #ba68c8;
+    }
+  </style>
+</head>
+<body>
+  <!-- 💭 Worry Jar -->
+<div class="worry-jar">
+    <strong>Worry Jar:</strong>
+    <p>Write your worry below and release it into the stars.</p>
+    <textarea id="worry-input" placeholder="Type your worry here..."></textarea>
+    <button onclick="releaseWorry()">✨ Release ✨</button>
+    <p id="worry-message" class="fade-text"></p>
+  </div>
+  
+  <!-- 🌌 Dream Card Pull -->
+  <div class="dream-card">
+    <strong>Dream Card Pull:</strong>
+    <p>Tap into the stars and pull a gentle whisper for your mind.</p>
+    <button onclick="pullCard()">🌙 Pull a Card</button>
+    <p id="card-message" class="fade-text"></p>
+  </div>
+  
+  <!-- 💖 Sweet Self-Reminder Generator -->
+  <div class="reminder-generator">
+    <strong>Sweet Self-Reminder:</strong>
+    <button onclick="generateReminder()">💗 Get a Reminder</button>
+    <p id="reminder-output" class="fade-text"></p>
+  </div>
+  
+    
+     
+    <!-- ✏️ Mini Doodle Pad -->
+    <h3 style="text-align:center; color: #8e24aa;">Mini Doodle Pad: Draw Your Dream</h3>
+    <canvas id="dreamCanvas" width="300" height="200"></canvas>
+    <div class="doodle-controls">
+      <button onclick="clearCanvas()">Clear Canvas</button>
+    </div>
+
+  </div>
+
+  <script>
+    function releaseWorry() {
+      const worry = document.getElementById("worry-input").value.trim();
+      const message = document.getElementById("worry-message");
+      if (worry) {
+        message.textContent = "The stars are holding this for you now. 🌌 Breathe, lovely one.";
+        document.getElementById("worry-input").value = "";
+      } else {
+        message.textContent = "Type a worry first, sweet dreamer 💭";
+      }
+    }
+  
+    const cards = [
+      "✨ You are safe to be soft.",
+      "🌸 Trust your timing.",
+      "💫 Your dreams are planting themselves quietly.",
+      "🌷 There is magic in your slowness.",
+      "🌙 You are more than your productivity."
+    ];
+  
+    function pullCard() {
+      const msg = cards[Math.floor(Math.random() * cards.length)];
+      document.getElementById("card-message").textContent = msg;
+    }
+  
+    const reminders = [
+      "💗 You deserve rest without guilt.",
+      "🦋 Progress isn't linear. You're blooming.",
+      "🌼 You radiate peace just by being here.",
+      "🍓 Kindness to yourself is revolutionary.",
+      "🫧 You are enough exactly as you are."
+    ];
+  
+    function generateReminder() {
+      const note = reminders[Math.floor(Math.random() * reminders.length)];
+      document.getElementById("reminder-output").textContent = note;
+    }
+  </script>
+  
+    
+</body>
+</html>

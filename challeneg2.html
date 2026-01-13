@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Self-Care Tracker Page</title>
+  <link rel="stylesheet" href="dupe.css" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom right, #ffeaf4, #fff8fb);
+      color: #333;
+      margin: 0;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    h1.title {
+      font-size: 2.5rem;
+      color: #cc3366;
+      margin-bottom: 30px;
+      text-shadow: 1px 1px 3px #fff0f6;
+    }
+
+    .challenge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      padding: 0 10px;
+    }
+
+    .day-card {
+      background-color: #fed4f1;
+      border: 2px solid #ffb6c1;
+      border-radius: 12px;
+      padding: 1rem;
+      box-shadow: 0 4px 8px rgba(255, 182, 193, 0.3);
+      transition: 0.3s ease;
+    }
+
+    .day-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(255, 182, 193, 0.4);
+    }
+
+    footer {
+      margin-top: 40px;
+      font-style: italic;
+      color: #c71585;
+    }
+
+    /* Tarot Section */
+    .tarot-section {
+      margin-top: 50px;
+    }
+
+    .tarot-btn {
+      background: #ffc0cb;
+      color: #8b005d;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(255, 192, 203, 0.3);
+    }
+
+    .tarot-btn:hover {
+      background: #fff0f7;
+      color: #d63384;
+      transform: scale(1.05);
+    }
+
+    .tarot-message {
+      margin-top: 20px;
+      font-size: 1.1rem;
+      color: #99004d;
+      font-weight: 500;
+    }
+  </style>
+</head>
+
+<body>
+  <h1 class="title">🌸 Divya’s 30-Day Self-Care Glow-Up 🌸</h1>
+
+  <section class="challenge-grid">
+    <!-- Cards will be generated here by JavaScript -->
+  </section>
+
+  <section class="tarot-section">
+    <h2>🔮 Daily Tarot Card Pull</h2>
+    <button class="tarot-btn" onclick="pullTarotCard()">Pull My Card</button>
+    <p id="tarotResult" class="tarot-message"></p>
+  </section>
+
+  <footer>
+    <p>✨ Keep glowing, babe! ✨</p>
+  </footer>
+
+  <script>
+    const days = [
+      "Set Your Intentions", "Create a Vision Board", "Morning Meditation",
+      "Hydration Check", "Digital Detox", "Gratitude Journal", "Early Bedtime",
+      "Morning Stretch", "Healthy Breakfast", "Skincare Routine", "Nature Walk",
+      "Dance Break", "Meal Prep", "Pamper Night", "Affirmations",
+      "Connect with a Loved One", "Read for Pleasure", "Mindful Breathing",
+      "Declutter Space", "Creative Expression", "Self-Reflection",
+      "Style Refresh", "Compliment Yourself", "Learn Something New",
+      "Volunteer or Help Someone", "Plan a Future Goal", "Laugh Out Loud",
+      "Digital Detox", "Reflect on Progress", "Celebrate You"
+    ];
+
+    const grid = document.querySelector('.challenge-grid');
+
+    days.forEach((task, index) => {
+      const card = document.createElement('div');
+      card.className = 'day-card';
+      card.innerHTML = `<h2>Day ${index + 1}</h2><p>${task}</p>`;
+      grid.appendChild(card);
+    });
+
+    const tarotCards = [
+      "The Empress – You are glowing with beauty, creativity, and self-love.",
+      "The Star – Hope and healing are shining on you today.",
+      "The High Priestess – Trust your intuition, your inner voice is powerful.",
+      "The Sun – Radiance, joy, and success are all around you.",
+      "The Moon – Embrace your emotions and mysterious feminine power.",
+      "The Lovers – Nurture the connection you have with yourself today.",
+      "Strength – Your grace and patience are your superpowers.",
+      "Justice – Stay true to your values and inner truth.",
+      "The World – You are whole, complete, and evolving beautifully.",
+      "The Fool – Step into a fresh chapter with trust and curiosity."
+    ];
+
+    function pullTarotCard() {
+      const randomIndex = Math.floor(Math.random() * tarotCards.length);
+      const card = tarotCards[randomIndex];
+      document.getElementById("tarotResult").textContent = `✨ ${card}`;
+    }
+  </script>
+</body>
+</html>

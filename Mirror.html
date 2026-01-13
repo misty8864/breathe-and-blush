@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daily Dress-Up Inspo 💕</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', cursive, sans-serif;
+      background: linear-gradient(to bottom right, #ffe6f0, #fff0f5);
+      color: #804d5f;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    .inspo-box {
+      background-color: rgba(255, 240, 245, 0.8);
+      border: 2px dashed #f8cdd3;
+      border-radius: 24px;
+      padding: 30px 20px;
+      max-width: 400px;
+      box-shadow: 0 0 20px rgba(255, 182, 193, 0.3);
+      backdrop-filter: blur(8px);
+    }
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 10px;
+      color: #d96d8f;
+    }
+
+    #outfitTitle {
+      font-size: 1.5em;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    #outfitImg {
+      width: 80%;
+      border-radius: 11px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .refresh-btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #ffccda;
+      border: none;
+      border-radius: 20px;
+      font-size: 1em;
+      color: #804d5f;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .refresh-btn:hover {
+      background-color: #ffc3d1;
+    }
+  </style>
+</head>
+<body>
+  <div class="inspo-box">
+    <h1>👗 Daily Dress-Up Inspo</h1>
+    <div id="outfitTitle">Loading...</div>
+    <img id="outfitImg" src="" alt="Outfit Inspo">
+    <button class="refresh-btn" onclick="generateInspo()">New Look</button>
+  </div>
+
+  <script>
+    const outfitIdeas = [
+      {
+        title: "Cottagecore Queen 🌿🍓",
+        image: "cottagequeen.jpg"
+      },
+      {
+        title: "CEO in Lace 💼🕊️",
+        image: "oldmoney.jpg"
+      },
+      {
+        title: "Blush Ballerina ✨🩰",
+        image: "ballerina.jpg"
+      },
+      {
+        title: "Romantic Parisian 🌸🇫🇷",
+        image: "parisian.jpg"
+      },
+      {
+        title: "Softcore Dream 🌷☁️",
+        image: "softcore.jpg"
+      },
+      {
+        title: "Old Money Garden Party 👑🫖",
+        image: "oldmoney.jpg"
+      }
+    ];
+
+    function generateInspo() {
+      const random = outfitIdeas[Math.floor(Math.random() * outfitIdeas.length)];
+      document.getElementById('outfitTitle').textContent = random.title;
+      document.getElementById('outfitImg').src = random.image;
+    }
+
+    window.onload = generateInspo;
+  </script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>30-Day Glow Up Challenge</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(to bottom, #ffd6e8, #ffeaf3);
+      text-align: center;
+    }
+
+    h1 {
+      padding: 30px 10px 5px;
+      color: #ff5fa2;
+      font-size: 36px;
+    }
+
+    .subtitle {
+      color: #ff8fbf;
+      font-style: italic;
+      margin-bottom: 40px;
+    }
+
+    .challenge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 0 40px 60px;
+    }
+
+    .day-card {
+      background: white;
+      border-radius: 16px;
+      padding: 25px 15px;
+      border: 2px solid #ffb6d5;
+      box-shadow: 0 8px 20px rgba(255, 182, 213, 0.35);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .day-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 25px rgba(255, 182, 213, 0.5);
+    }
+
+    .day-card h2 {
+      color: #ff5fa2;
+      margin-bottom: 10px;
+    }
+
+    .day-card p {
+      color: #666;
+      font-size: 14px;
+    }
+
+    footer {
+      padding: 20px;
+      color: #ff6fae;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Divya’s 30-Day Glow-Up Challenge</h1>
+  <p class="subtitle">“A soft girl’s guide to healing & slaying”</p>
+
+  <section class="challenge-grid"></section>
+
+  <footer>
+    ✨ Keep glowing, babe! ✨
+  </footer>
+
+  <script>
+    const days = [
+      "Set Your Intentions",
+      "Create a Vision Board",
+      "Morning Meditation",
+      "Hydration Check",
+      "Digital Detox",
+      "Gratitude Journal",
+      "Early Bedtime",
+      "Morning Stretch",
+      "Healthy Breakfast",
+      "Skincare Routine",
+      "Nature Walk",
+      "Dance Break",
+      "Meal Prep",
+      "Pamper Night",
+      "Affirmations",
+      "Connect with a Loved One",
+      "Read for Pleasure",
+      "Mindful Breathing",
+      "Declutter Space",
+      "Creative Expression",
+      "Self-Reflection",
+      "Style Refresh",
+      "Compliment Yourself",
+      "Learn Something New",
+      "Volunteer or Help Someone",
+      "Plan a Future Goal",
+      "Laugh Out Loud",
+      "Digital Detox",
+      "Reflect on Progress",
+      "Celebrate You 💖"
+    ];
+
+    const grid = document.querySelector(".challenge-grid");
+
+    days.forEach((task, index) => {
+      const card = document.createElement("div");
+      card.className = "day-card";
+      card.innerHTML = `
+        <h2>Day ${index + 1}</h2>
+        <p>${task}</p>
+      `;
+      grid.appendChild(card);
+    });
+  </script>
+
+</body>
+</html>

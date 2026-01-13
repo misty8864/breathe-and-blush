@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Meditation/Audio Bliss</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            font-size: 36px;
+            color: #5c2b82;
+            margin-bottom: 20px;
+        }
+        .breathing-animation {
+            font-size: 36px;
+            font-weight: bold;
+            color: #5c2b82;
+            animation: breathe 5s infinite;
+        }
+        @keyframes breathe {
+            0% {
+                transform: scale(1);
+                color: #5c2b82;
+            }
+            50% {
+                transform: scale(1.2);
+                color: #ff8c00;
+            }
+            100% {
+                transform: scale(1);
+                color: #5c2b82;
+            }
+        }
+        .audio-container {
+            margin-top: 20px;
+        }
+        audio {
+            width: 100%;
+            max-width: 600px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Mini Meditation Bliss 🌸</h1>
+        
+        <!-- Breathing Animation -->
+        <div class="breathing-animation">
+            Inhale... Exhale...
+        </div>
+
+        <!-- Audio Player -->
+        <div class="audio-container">
+            <audio controls autoplay loop>
+                <source src="d:\Project1\home page\audio\Calm.mp3" type="audio/mp3">
+                Your browser does not support the audio element.
+              </audio>
+            
+        </div>
+
+        <!-- Affirmations -->
+        <div class="affirmations">
+            <h3>Guided Affirmations</h3>
+            <p>"I am calm, I am peaceful, I am glowing."</p>
+            <p>"I embrace this moment of tranquility."</p>
+            <p>"Every breath brings me more peace and clarity."</p>
+            <p>"I am worthy of all the love and abundance the universe has to offer."</p>
+        </div>
+    </div>
+
+</body>
+</html>

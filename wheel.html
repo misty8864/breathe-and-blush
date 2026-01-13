@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Self-Care Wheel</title>
+  <style>
+    body {
+      background: #fff0f6;
+      font-family: 'Comic Sans MS', cursive;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    h2 {
+      font-size: 2rem;
+      color: #d63384;
+    }
+
+    .wheel {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      border: 10px solid #ffc0cb;
+      overflow: hidden;
+      transform: rotate(0deg);
+      transition: transform 4s cubic-bezier(0.33, 1, 0.68, 1);
+    }
+
+    .wheel span {
+      position: absolute;
+      width: 50%;
+      height: 50%;
+      left: 50%;
+      top: 0;
+      transform-origin: 0% 100%;
+      font-size: 0.9rem;
+      font-weight: bold;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 5px;
+    }
+
+    .wheel span:nth-child(1) { background: #ff69b4; transform: rotate(0deg); }
+    .wheel span:nth-child(2) { background: #ffb6c1; transform: rotate(60deg); }
+    .wheel span:nth-child(3) { background: #ff69b4; transform: rotate(120deg); }
+    .wheel span:nth-child(4) { background: #ffb6c1; transform: rotate(180deg); }
+    .wheel span:nth-child(5) { background: #ff69b4; transform: rotate(240deg); }
+    .wheel span:nth-child(6) { background: #ffb6c1; transform: rotate(300deg); }
+
+    .button {
+      margin-top: 30px;
+      background: #ff69b4;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 5px 10px rgba(255, 105, 180, 0.3);
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      color: #c2185b;
+      background: #fff;
+      padding: 10px 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <h2>✨ Spin the Self-Care Wheel ✨</h2>
+  <div class="wheel" id="wheel">
+    <span>💧 Hydrate</span>
+    <span>🌸 3 Deep Breaths</span>
+    <span>🪞 Smile in Mirror</span>
+    <span>🎵 Play Music</span>
+    <span>🧴 Moisturize</span>
+    <span>🧘‍♀️ Stretch for 5 mins</span>
+  </div>
+
+  <button class="button" onclick="spinWheel()">Spin Me 💖</button>
+
+  <div class="result" id="result"></div>
+
+  <script>
+    let angle = 0;
+
+    function spinWheel() {
+      const wheel = document.getElementById("wheel");
+      const result = document.getElementById("result");
+      const items = [
+        "💧 Hydrate like a goddess",
+        "🌸 Breathe in peace, breathe out love",
+        "🪞 Look in the mirror and smile like THAT girl",
+        "🎵 Play your dreamy song",
+        "🧴 Moisturize and glow up",
+        "🧘‍♀️ Stretch and soften your soul"
+      ];
+
+      // Add random rotation
+      const rand = Math.floor(Math.random() * 6);
+      const newAngle = angle + 360 * 5 + rand * 60;
+      angle = newAngle;
+      wheel.style.transform = `rotate(${newAngle}deg)`;
+
+      // Delay showing result
+      setTimeout(() => {
+        result.innerText = items[rand];
+        result.classList.add("show");
+      }, 4000);
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to right, #fceff9, #e9f3ff);
+  text-align: center;
+  overflow-y: auto;
+}
+
+section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+h1, h2 {
+  color: #d94f96;
+}
+
+button {
+  background-color: #ffb6d9;
+  color: white;
+  border: none;
+  border-radius: 15px;
+  padding: 12px 25px;
+  font-size: 16px;
+  margin: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background-color: #ff8dcf;
+  box-shadow: 0 0 15px 5px rgba(255, 105, 180, 0.7);
+}
+
+select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+.reaction {
+  background: #fff5fa;
+  border-radius: 20px;
+  padding: 15px 25px;
+  font-size: 1rem;
+  color: #c71585;
+  margin-top: 20px;
+  box-shadow: 0 2px 8px rgba(255, 192, 203, 0.3);
+  max-width: 500px;
+}
+
+#moodIcon {
+  width: 150px;
+  height: auto;
+  margin-top: 15px;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.5s ease;
+}
+
+#moodIcon.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.recommendation-card {
+  background-color: #fff;
+  border-left: 5px solid #ffa9cf;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+  text-align: left;
+  max-width: 400px;
+  margin-top: 15px;
+  animation: fadeIn 0.5s ease;
+}
+
+.recommendation-card h3 {
+  margin: 0;
+  color: #d94f96;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Self-Care Tracker Page</title>
+    <link rel="stylesheet" href="dupe.css"/>
+  </head>
+  
+  <body>
+    <header>
+      <h1>Divya’s Self care guide</h1>
+      <p>“A soft girl’s guide to healing & slaying”</p>
+    </header>
+
+    <section class="quote-banner">
+      <p>"Your body loves you. Rest is how it says thank you." 🦋</p>
+    </section>
+
+    <div class="night-routine-section">
+      <h2 class="routine-title">🌙 My Night Routine</h2>
+      <ul class="night-routine-list">
+        <li><input type="checkbox" id="step1"><label for="step1">🧖‍♀️ Remove makeup</label></li>
+        <li><input type="checkbox" id="step2"><label for="step2">🌿 Herbal tea or warm water</label></li>
+        <li><input type="checkbox" id="step3"><label for="step3">💡 Dim lights</label></li>
+        <li><input type="checkbox" id="step4"><label for="step4">📴 Phone off (or Do Not Disturb)</label></li>
+        <li><input type="checkbox" id="step5"><label for="step5">🧘‍♀️ 5-min breathing</label></li>
+        <li><input type="checkbox" id="step6"><label for="step6">🛏️ Tuck in & say 3 things you're grateful for</label></li>
+      </ul>
+    </div>
+
+    <div id="yay-sticker" class="hidden">
+        🎉 Yay babe!
+      </div>
+      
+    <div id="celebration" class="hidden">
+        <img src="C:\Users\SBDiv\Downloads\girl_7836502.png" alt="Celebration" class="sticker">
+      <p class="yay-text">You completed your night routine! Proud of you babe 🥹💖</p>
+    </div>
+    <div class="sleep-card">
+        <h3 class="sleep-title">🌸 Night Affirmations</h3>
+        <p class="sleep-affirmations">
+          I am safe. I am loved. My body is healing. <br />
+          I let go of today. I welcome deep rest. <br />
+          I am proud of myself. I deserve peace.
+        </p>
+      
+        <div class="night-affirmation-section fade-slide" >
+            <div class="affirmation-card">
+          “Let her sleep, for when she wakes, she will move mountains.”<br />
+          — Napoleon Bonaparte
+          <span class="queen-sticker">Her Highness Approved 👑</span>
+        </div>
+      </div>
+      <div class="dream-journal">
+        <button id="dreamBtn">💭 Open Dream Journal</button>
+      </div>
+      
+      <div id="journalPopup" class="journal-popup hidden">
+        <h3>📝 My Dream Journal</h3>
+        <textarea placeholder="Write down your dreams here, angel..."></textarea>
+        <button id="closePopup">Close</button>
+      </div>
+      </div>
+      <div class="floating-icons">
+  <button id="openJournal" title="Dream Journal">📝</button>
+</div>
+
+      <div class="floating-icons">
+        <button title="Dream Journal">📝</button>
+        <button title="Breathing Timer">🧘‍♀️</button>
+        <button title="Water Reminder">💧</button>
+        <button title="Night Affirmations">📖</button>
+      </div>
+      
+      
+    
+    <section style="height: 100vh; background: #fccce2;">First section</section>
+    <section style="height: 100vh; background: #ffccdd;">Second section</section>
+    <section style="height: 100vh; background: #ffc0cb;">Third section</section>
+
+    <!-- 🪄 JavaScript goes here! -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+          const checkboxes = document.querySelectorAll('.night-routine-list input[type="checkbox"]');
+          const celebration = document.getElementById('celebration');
+          const sticker = document.getElementById('yay-sticker');
+      
+          // Function to create confetti emojis
+          function createConfetti() {
+            const confettiEmojis = ['🎀', '🌸', '🦋', '✨', '💖', '🌷', '🌺' , '💮' , '🌼' , '🌷' , '💝' , '💗'];
+            for (let i = 0; i < 30; i++) {
+              const confetti = document.createElement('div');
+              confetti.classList.add('confetti');
+              confetti.textContent = confettiEmojis[Math.floor(Math.random() * confettiEmojis.length)];
+              confetti.style.left = Math.random() * 100 + 'vw';
+              confetti.style.animationDuration = (Math.random() * 2 + 3) + 's';
+              document.body.appendChild(confetti);
+      
+              setTimeout(() => {
+                confetti.remove();
+              }, 5000);
+            }
+          }
+      
+          // Function to check if all tasks are done
+          function checkAllCompleted() {
+            const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+            if (allChecked) {
+              celebration.classList.remove('hidden');
+              sticker.classList.remove('hidden');
+              sticker.style.opacity = '1';
+              sticker.style.transform = 'scale(1)';
+              createConfetti();
+            } else {
+              celebration.classList.add('hidden');
+              sticker.classList.add('hidden');
+              sticker.style.opacity = '0';
+              sticker.style.transform = 'scale(0.8)';
+            }
+          }
+      
+          checkboxes.forEach(cb => {
+            cb.addEventListener('change', checkAllCompleted);
+          });
+        });
+        document.addEventListener('DOMContentLoaded', () => {
+           const dreamBtn = document.getElementById('dreamBtn');
+           const journalPopup = document.getElementById('journalPopup');
+           const closePopup = document.getElementById('closePopup');
+
+         dreamBtn.addEventListener('click', () => {
+    journalPopup.classList.remove('hidden');
+  });
+
+  closePopup.addEventListener('click', () => {
+    journalPopup.classList.add('hidden');
+  });
+});
+
+      </script>
+      
+  </body>
+</html>

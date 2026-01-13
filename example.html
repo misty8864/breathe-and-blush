@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tarot Card Reading</title>
+    <style>
+      body {
+        font-family: 'Quicksand', sans-serif;
+        background-color: #fffafc;
+        color: #3b0a45;
+        transition: background 1s, color 0.5s;
+        text-align: center;
+        padding: 2rem;
+      }
+
+      h1, p, button {
+        color: #3b0a45;
+      }
+
+      button {
+        padding: 10px 20px;
+        border: none;
+        background: #f3d1ff;
+        color: #3b0a45;
+        border-radius: 10px;
+        cursor: pointer;
+        margin: 0.5rem;
+        font-weight: bold;
+        transition: background 0.3s;
+      }
+
+      button:hover {
+        background: #e0bfff;
+      }
+
+      .ritual-toggle {
+        padding: 12px 24px;
+        background-color: #5c00a3;
+        color: #fff;
+        font-size: 1rem;
+        border-radius: 30px;
+        cursor: pointer;
+        margin-bottom: 1.5rem;
+        display: inline-block;
+      }
+
+      .reveal-card {
+        background-color: #fff0f5;
+        border-radius: 15px;
+        margin: 1rem auto;
+        padding: 1rem;
+        width: 80%;
+        max-width: 400px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        color: #3b0a45;
+      }
+
+      /* Tarot Ritual Mode Styling */
+      body.dark-mode {
+        background: radial-gradient(circle, #1c0a1c, #000);
+        color: #f8d8ff;
+      }
+
+      body.dark-mode h1, 
+      body.dark-mode p, 
+      body.dark-mode button {
+        color: #f8d8ff;
+        background-color: #692d92;
+      }
+
+      body.dark-mode button:hover {
+        background-color: #8149ac;
+      }
+
+      body.dark-mode .reveal-card {
+        background-color: rgba(255, 255, 255, 0.08);
+        color: #ffe6f7;
+        border: 1px solid #c57aff;
+        box-shadow: 0 0 15px #c57aff;
+      }
+
+      .stars {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        background: url('https://i.imgur.com/qkdpN.jpg') repeat;
+        opacity: 0.08;
+        animation: twinkle 10s linear infinite;
+        z-index: 1;
+      }
+
+      @keyframes twinkle {
+        0% { background-position: 0 0; }
+        100% { background-position: 1000px 1000px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="ritual-toggle" onclick="toggleRitualMode()">🌙 Tarot Ritual Mode</div>
+
+    <h1>🔮 Your Daily Tarot Reading</h1>
+
+    <div class="tarot-deck" onclick="shuffleAndReveal()" style="cursor:pointer;">
+      <img src="https://i.imgur.com/Yq7JrN6.png" width="120" alt="Tarot Deck" />
+    </div>
+
+    <div class="reveal-card" id="cardResult"></div>
+
+    <div>
+      <button onclick="saveCard()">✨ Save This Pull</button>
+      <button onclick="viewSaved()">🗂 View Saved Pulls</button>
+      <button onclick="clearSaved()">🧹 Clear Saved Pulls</button>
+    </div>
+
+    <div id="savedCards" style="margin-top: 1rem;"></div>
+    <div class="stars" id="stars" style="display: none;"></div>
+
+    <audio id="mysticAudio" loop>
+      <source src="https://cdn.pixabay.com/download/audio/2022/03/22/audio_c97c87d367.mp3?filename=ethereal-ambient-111493.mp3" type="audio/mpeg" />
+    </audio>
+
+    <script>
+      const cards = [
+        { name: 'The Star', message: 'Hope, clarity, and peace are with you.' },
+        { name: 'The Fool', message: 'A new journey begins. Trust the unknown.' },
+        { name: 'The Empress', message: 'Creativity and nurturing energy surround you.' },
+        { name: 'The Moon', message: 'Intuition is your power today.' },
+        { name: 'The Sun', message: 'Joy, energy, and success are radiating toward you.' },
+      ];
+
+      let inShuffle = false;
+
+      function shuffleAndReveal() {
+        if (inShuffle) return;
+        inShuffle = true;
+
+        const resultDiv = document.getElementById('cardResult');
+        resultDiv.innerHTML = '🔄 Shuffling your destiny...';
+
+        setTimeout(() => {
+          const card = cards[Math.floor(Math.random() * cards.length)];
+          resultDiv.innerHTML = `<h2>${card.name}</h2><p>${card.message}</p>`;
+          resultDiv.style.display = 'block';
+          localStorage.setItem('lastCard', JSON.stringify(card));
+          inShuffle = false;
+        }, 3000);
+      }
+
+      function saveCard() {
+        const resultDiv = document.getElementById('cardResult');
+        if (!resultDiv.innerHTML) return;
+        const saved = JSON.parse(localStorage.getItem('savedCards') || '[]');
+        saved.push(resultDiv.innerHTML);
+        localStorage.setItem('savedCards', JSON.stringify(saved));
+        alert('Card saved, babe 💕');
+      }
+
+      function viewSaved() {
+        const display = document.getElementById('savedCards');
+        const saved = JSON.parse(localStorage.getItem('savedCards') || '[]');
+        if (!saved.length) {
+          display.innerHTML = '<p>No saved pulls yet, honey 💔</p>';
+          return;
+        }
+        display.innerHTML = saved.map(c => `<div class='reveal-card'>${c}</div>`).join('');
+      }
+
+      function clearSaved() {
+        if (confirm("Are you sure you want to clear all saved pulls, angel? 🌙")) {
+          localStorage.removeItem('savedCards');
+          document.getElementById('savedCards').innerHTML = '<p>All saved pulls have been cleared, sweet soul 🌌</p>';
+        }
+      }
+
+      function toggleRitualMode() {
+        document.body.classList.toggle('dark-mode');
+        const stars = document.getElementById('stars');
+        const audio = document.getElementById('mysticAudio');
+        if (document.body.classList.contains('dark-mode')) {
+          stars.style.display = 'block';
+          audio.play();
+        } else {
+          stars.style.display = 'none';
+          audio.pause();
+        }
+      }
+    </script>
+  </body>
+</html>

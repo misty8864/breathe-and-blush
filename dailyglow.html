@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Daily Glow Checklist ✨</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background-color: #fff5f8;
+      color: #5b3a4d;
+      padding: 40px 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+      color: #d14fa3;
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      background: #ffffff;
+      border: 2px solid #ffd6e8;
+      padding: 15px;
+      margin-bottom: 12px;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    label.completed {
+      background: #ffeaf5;
+      border-color: #f3a8cc;
+      text-decoration: line-through;
+      color: #b35588;
+    }
+
+    input[type="checkbox"] {
+      margin-right: 12px;
+      transform: scale(1.3);
+    }
+
+    .floating-flower {
+      position: fixed;
+      top: -50px;
+      font-size: 24px;
+      animation: fall linear forwards;
+      z-index: 9999;
+    }
+
+    @keyframes fall {
+      0% {
+        top: -50px;
+        opacity: 1;
+      }
+      100% {
+        top: 100vh;
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeOut {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(1.1); }
+    }
+  </style>
+</head>
+<body>
+
+<h1>🌸 Daily Glow Checklist 🌸</h1>
+
+<label><input type="checkbox" onclick="toggleCheck(this)">☁️ Slow Morning Sip – Drink water or tea like it’s a potion of self-love.</label>
+<label><input type="checkbox" onclick="toggleCheck(this)">🧴 Skincare Moment – Cleanse, hydrate, protect (and smile in the mirror).</label>
+<label><input type="checkbox" onclick="toggleCheck(this)">👗 Dress Like a Daydream – Feel like soft sunshine or poetry.</label>
+<label><input type="checkbox" onclick="toggleCheck(this)">💋 One Flirty Detail – Gloss, perfume or sparkly earrings.</label>
+<label><input type="checkbox" onclick="toggleCheck(this)">📿 Affirmation Replay – Say 3 affirmations aloud with heart touch.</label>
+<label><input type="checkbox" onclick="toggleCheck(this)">🩰 Soft Girl Walk – Walk like your aura enters first.</label>
+<label><input type="checkbox" onclick="toggleCheck(this)">🎧 Femininity Frequency – Play soft jazz or romantic girl music.</label>
+<label><input type="checkbox" onclick="toggleCheck(this)">📔 Romanticize One Chore – Fold with mist, clean with music.</label>
+<label><input type="checkbox" onclick="toggleCheck(this)">📸 Capture the Moment – One selfie for your private gallery.</label>
+<label><input type="checkbox" onclick="toggleCheck(this)">🕯️ Light a Candle or Incense – Signal peace and softness.</label>
+<label><input type="checkbox" onclick="toggleCheck(this)">🎀 Compliment Yourself – Say one kind thing in the mirror.</label>
+<label><input type="checkbox" onclick="toggleCheck(this)">🍓 Nourish Like a Goddess – Eat something mood-boosting & glowy.</label>
+<label><input type="checkbox" onclick="toggleCheck(this)">💌 Send Soft Energy – Compliment someone or smile warmly.</label>
+<label><input type="checkbox" onclick="toggleCheck(this)">🧚‍♀️ Glide, Don’t Rush – Float through your day with trust.</label>
+<label><input type="checkbox" onclick="toggleCheck(this)">🌙 Night Time Wind-Down – Journal, gua sha or fairy light rest.</label>
+
+<script>
+  let celebrationShown = false;
+  let cheerIconShown = false;
+
+  function toggleCheck(checkbox) {
+    const label = checkbox.parentElement;
+    if (checkbox.checked) {
+      label.classList.add("completed");
+    } else {
+      label.classList.remove("completed");
+    }
+
+    const allCheckboxes = document.querySelectorAll('input[type="checkbox"]');
+    let checkedCount = 0;
+    allCheckboxes.forEach(box => {
+      if (box.checked) checkedCount++;
+    });
+
+    if (checkedCount === 2 && !celebrationShown) {
+      showCelebration();
+      celebrationShown = true;
+    }
+
+    if (checkedCount >= 3 && !cheerIconShown) {
+      showCheerIcon();
+      cheerIconShown = true;
+    }
+
+    if (checkedCount < 2) celebrationShown = false;
+    if (checkedCount < 3) cheerIconShown = false;
+  }
+
+  function showCelebration() {
+    for (let i = 0; i < 150; i++) {
+      let flower = document.createElement('div');
+      flower.className = 'floating-flower';
+
+      const emojis = ['🌸','🌸','🌸', '💗', '💗','🌸','🌸','💗','🪷','🪷','🪷','🌸','🌸','💮','💮','🌺','🌺'];
+      flower.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+
+      flower.style.left = Math.random() * 100 + 'vw';
+      flower.style.animationDuration = (Math.random() * 2 + 3) + 's';
+
+      document.body.appendChild(flower);
+      setTimeout(() => flower.remove(), 5000);
+    }
+  }
+
+  function showCheerIcon() {
+    const cheer = document.createElement('div');
+    cheer.innerHTML = '🎉 You’re glowing, beauty! ✨';
+    cheer.style.position = 'fixed';
+    cheer.style.top = '50%';
+    cheer.style.left = '50%';
+    cheer.style.transform = 'translate(-50%, -50%)';
+    cheer.style.padding = '20px 30px';
+    cheer.style.fontSize = '24px';
+    cheer.style.background = '#fff0f8';
+    cheer.style.border = '2px solid #d14fa3';
+    cheer.style.borderRadius = '20px';
+    cheer.style.boxShadow = '0 4px 20px rgba(0,0,0,0.1)';
+    cheer.style.zIndex = '9999';
+    cheer.style.animation = 'fadeOut 6s ease forwards';
+
+    document.body.appendChild(cheer);
+
+    setTimeout(() => {
+      cheer.remove();
+    }, 3000);
+  }
+</script>
+
+</body>
+</html>
